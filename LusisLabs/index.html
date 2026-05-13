@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Lusis Labs — Mesh Intelligence</title>
+    <meta
+      name="description"
+      content="Lusis Labs — illuminated operator control plane. Mesh Intelligence: policy-guided, bounded, operator-steerable remediation with cryptographically-attested audit. Holistic AI program."
+    />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <style>
+      :root {
+        /* Aurora Photon */
+        --ink-0: #030616;
+        --ink-1: #07102a;
+        --ink-2: #0c1736;
+        --surface: rgba(10, 18, 40, 0.72);
+        --surface-raised: rgba(14, 24, 52, 0.85);
+        --border: rgba(125, 211, 252, 0.22);
+        --border-strong: rgba(125, 211, 252, 0.38);
+        --photon: #38e4ff;
+        --photon-soft: #7dd3fc;
+        --aurora: #a78bfa;
+        --aurora-soft: #c4b5fd;
+        --signal: #fde68a;
+        --mesh: #5eead4;
+        --text: #eef2fb;
+        --muted: #93a5c4;
+        --muted-soft: #5e6f90;
+        --grid: rgba(125, 211, 252, 0.05);
+        --shadow-glow: 0 0 0 1px rgba(125, 211, 252, 0.08),
+          0 20px 60px rgba(0, 4, 22, 0.55),
+          0 0 60px -20px rgba(56, 228, 255, 0.28);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--ink-0);
+        color: var(--text);
+        font-family:
+          "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 20% 0%,
+            rgba(56, 228, 255, 0.14),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 70% 45% at 90% 20%,
+            rgba(167, 139, 250, 0.14),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 80% 40% at 50% 100%,
+            rgba(94, 234, 212, 0.08),
+            transparent 60%
+          ),
+          linear-gradient(165deg, var(--ink-0) 0%, var(--ink-1) 55%, var(--ink-0) 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 56px 56px,
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 56px 56px;
+        mask-image: radial-gradient(
+          ellipse 90% 65% at 50% 40%,
+          #000 10%,
+          transparent 75%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.55;
+      }
+
+      a {
+        color: var(--photon);
+        text-decoration: none;
+        transition: color 0.18s ease;
+      }
+      a:hover {
+        color: var(--photon-soft);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+      }
+
+      /* ───────── nav ───────── */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 3rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-size: 1.05rem;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        filter: drop-shadow(0 0 10px rgba(56, 228, 255, 0.5));
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .brand-text small {
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .topbar nav {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.85rem;
+      }
+      .topbar nav a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .topbar nav a:hover {
+        color: var(--photon-soft);
+        text-decoration: none;
+      }
+
+      /* ───────── hero ───────── */
+      .hero {
+        text-align: center;
+        padding: 2rem 0 3.5rem;
+        position: relative;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--photon);
+        font-weight: 600;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.06);
+        margin-bottom: 1.25rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--photon);
+        box-shadow: 0 0 10px var(--photon);
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(1.3);
+        }
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        margin: 0 0 1rem;
+        line-height: 1.05;
+      }
+      h1 .luminous {
+        background: linear-gradient(
+          110deg,
+          var(--photon-soft) 0%,
+          var(--photon) 40%,
+          var(--aurora) 85%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 30px rgba(56, 228, 255, 0.25));
+      }
+      .lede {
+        font-size: clamp(1rem, 1.4vw, 1.15rem);
+        color: var(--muted);
+        max-width: 44rem;
+        margin: 0 auto 1.75rem;
+      }
+      .lede em {
+        color: var(--text);
+        font-style: normal;
+        font-weight: 500;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        padding: 0.75rem 1.25rem;
+        border-radius: 10px;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+      .btn-primary {
+        background: linear-gradient(
+          120deg,
+          rgba(56, 228, 255, 0.95),
+          rgba(167, 139, 250, 0.95)
+        );
+        color: var(--ink-0);
+        box-shadow:
+          0 0 0 1px rgba(125, 211, 252, 0.2),
+          0 14px 32px -8px rgba(56, 228, 255, 0.5);
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow:
+          0 0 0 1px rgba(125, 211, 252, 0.35),
+          0 18px 40px -6px rgba(56, 228, 255, 0.65);
+        text-decoration: none;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        border-color: var(--border-strong);
+        background: rgba(125, 211, 252, 0.06);
+        color: var(--photon-soft);
+        text-decoration: none;
+      }
+
+      .pillrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      .pill {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--photon-soft);
+        border: 1px solid var(--border);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.04);
+        font-weight: 600;
+      }
+
+      /* ───────── section headers ───────── */
+      .section {
+        margin-top: 5rem;
+      }
+      .section-head {
+        margin-bottom: 2rem;
+      }
+      .section-head .kicker {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--photon);
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+      }
+      .section-head h2 {
+        font-size: clamp(1.6rem, 3vw, 2.25rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.5rem;
+        line-height: 1.15;
+      }
+      .section-head p {
+        color: var(--muted);
+        max-width: 42rem;
+        font-size: 0.98rem;
+        margin: 0;
+      }
+
+      /* ───────── rubric ───────── */
+      .rubric-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .rubric-card {
+        position: relative;
+        padding: 1.5rem 1.4rem 1.5rem;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+      }
+      .rubric-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          transparent 55%,
+          var(--rubric-glow, rgba(56, 228, 255, 0.1))
+        );
+        pointer-events: none;
+      }
+      .rubric-card .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(125, 211, 252, 0.1);
+        border: 1px solid var(--border);
+        color: var(--photon);
+        margin-bottom: 1rem;
+      }
+      .rubric-card h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .rubric-card p {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .rubric-card[data-accent="photon"] {
+        --rubric-glow: rgba(56, 228, 255, 0.12);
+      }
+      .rubric-card[data-accent="aurora"] {
+        --rubric-glow: rgba(167, 139, 250, 0.14);
+      }
+      .rubric-card[data-accent="aurora"] .icon {
+        color: var(--aurora-soft);
+        background: rgba(167, 139, 250, 0.12);
+      }
+      .rubric-card[data-accent="mesh"] {
+        --rubric-glow: rgba(94, 234, 212, 0.12);
+      }
+      .rubric-card[data-accent="mesh"] .icon {
+        color: var(--mesh);
+        background: rgba(94, 234, 212, 0.12);
+      }
+      .rubric-card[data-accent="signal"] {
+        --rubric-glow: rgba(253, 230, 138, 0.1);
+      }
+      .rubric-card[data-accent="signal"] .icon {
+        color: var(--signal);
+        background: rgba(253, 230, 138, 0.1);
+      }
+
+      /* ───────── run flow ───────── */
+      .flow {
+        position: relative;
+        padding: 2rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+      }
+      .flow::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 0% 50%,
+            rgba(56, 228, 255, 0.12),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 100% 50%,
+            rgba(167, 139, 250, 0.12),
+            transparent 35%
+          );
+        pointer-events: none;
+      }
+      .flow-stages {
+        display: flex;
+        align-items: stretch;
+        gap: 0.5rem;
+        overflow-x: auto;
+        position: relative;
+        padding: 0.5rem 0 1rem;
+      }
+      .stage {
+        flex: 1 1 0;
+        min-width: 130px;
+        padding: 1rem 0.85rem 1.05rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(10, 18, 40, 0.55);
+        position: relative;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .stage:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: 0 10px 30px -12px rgba(56, 228, 255, 0.35);
+      }
+      .stage .num {
+        font-family: "SFMono-Regular", Menlo, monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.15em;
+        color: var(--muted-soft);
+      }
+      .stage .name {
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin-top: 0.35rem;
+        color: var(--text);
+      }
+      .stage .hint {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 0.35rem;
+        line-height: 1.4;
+      }
+      .stage[data-gate="true"] {
+        border-color: rgba(253, 230, 138, 0.4);
+        background:
+          linear-gradient(
+            180deg,
+            rgba(253, 230, 138, 0.08),
+            rgba(10, 18, 40, 0.55) 70%
+          );
+      }
+      .stage[data-gate="true"] .num {
+        color: var(--signal);
+      }
+      .stage[data-gate="true"]::after {
+        content: "operator gate";
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--signal);
+        font-weight: 600;
+      }
+      .flow-footer {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px dashed var(--border);
+        position: relative;
+      }
+      .chip {
+        font-size: 0.72rem;
+        font-family: "SFMono-Regular", Menlo, monospace;
+        padding: 0.3rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--muted);
+        background: rgba(10, 18, 40, 0.4);
+      }
+      .chip strong {
+        color: var(--photon);
+        font-weight: 600;
+      }
+
+      /* ───────── product grid ───────── */
+      .product-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .product-card {
+        position: relative;
+        padding: 1.5rem 1.4rem 1.5rem;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-glow);
+      }
+      .product-card .tag {
+        display: inline-block;
+        font-size: 0.62rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--photon);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .product-card[data-tag="flagship"] .tag {
+        color: var(--signal);
+      }
+      .product-card[data-tag="privacy"] .tag {
+        color: var(--aurora-soft);
+      }
+      .product-card[data-tag="quantum"] .tag {
+        color: var(--mesh);
+      }
+      .product-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+      .product-card p {
+        margin: 0 0 1.25rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.55;
+        flex: 1;
+      }
+      .product-card .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: auto;
+      }
+      .product-card .meta span {
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        font-weight: 500;
+        padding: 0.22rem 0.5rem;
+        background: rgba(125, 211, 252, 0.06);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        color: var(--muted);
+      }
+
+      /* ───────── principles ───────── */
+      .principles-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .principle {
+        padding: 1.25rem 1.2rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(10, 18, 40, 0.45);
+      }
+      .principle .index {
+        font-family: "SFMono-Regular", Menlo, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        color: var(--aurora-soft);
+        margin-bottom: 0.5rem;
+      }
+      .principle h4 {
+        margin: 0 0 0.35rem;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .principle p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* ───────── holistic strip ───────── */
+      .holistic {
+        margin-top: 5rem;
+        padding: 2.5rem 2rem;
+        border-radius: 18px;
+        background:
+          radial-gradient(
+            ellipse 60% 80% at 90% 50%,
+            rgba(167, 139, 250, 0.2),
+            transparent 65%
+          ),
+          linear-gradient(
+            120deg,
+            rgba(10, 18, 40, 0.92),
+            rgba(12, 20, 46, 0.85)
+          );
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .holistic-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        position: relative;
+      }
+      @media (min-width: 900px) {
+        .holistic-grid {
+          grid-template-columns: 1.1fr 1fr;
+          align-items: center;
+        }
+      }
+      .holistic .kicker {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--aurora-soft);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .holistic h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .holistic p {
+        margin: 0 0 1.25rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .holistic ul {
+        margin: 0 0 1.25rem;
+        padding-left: 1.1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .holistic ul li {
+        margin-bottom: 0.35rem;
+      }
+      .holistic ul li strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ───────── footer ───────── */
+      .footer {
+        margin-top: 4.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .footer a {
+        color: var(--muted);
+      }
+      .footer a:hover {
+        color: var(--photon-soft);
+      }
+      .footer .mark-row {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .footer .mark-row strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* small screens */
+      @media (max-width: 640px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .topbar nav {
+          width: 100%;
+          justify-content: flex-start;
+          padding-top: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- animated mesh background -->
+    <svg
+      class="mesh-bg"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38e4ff" stop-opacity="0.75" />
+          <stop offset="60%" stop-color="#38e4ff" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#38e4ff" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="node-glow-aurora" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.75" />
+          <stop offset="60%" stop-color="#a78bfa" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="line-grad" x1="0%" x2="100%">
+          <stop offset="0%" stop-color="#38e4ff" stop-opacity="0" />
+          <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="mesh-lines" stroke="url(#line-grad)" stroke-width="1" fill="none"></g>
+      <g id="mesh-nodes"></g>
+    </svg>
+
+    <div class="wrap">
+      <!-- top bar -->
+      <header class="topbar">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="bm" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#38e4ff" />
+                <stop offset="100%" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" fill="#030616" rx="8" />
+            <path
+              stroke="url(#bm)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.4"
+              fill="none"
+              d="M10 7v18h13"
+            />
+            <circle cx="10" cy="7" r="2" fill="#38e4ff" />
+            <circle cx="10" cy="25" r="2" fill="#a78bfa" />
+            <circle cx="23" cy="25" r="2" fill="#7dd3fc" />
+            <circle cx="16" cy="16" r="1.2" fill="#fde68a" />
+          </svg>
+          <div class="brand-text">
+            <span>Lusis Labs</span>
+            <small>Illuminated trust</small>
+          </div>
+        </div>
+        <nav>
+          <a href="#mesh">Mesh</a>
+          <a href="#products">Products</a>
+          <a href="#principles">Principles</a>
+          <a href="#holistic">Holistic AI</a>
+          <a
+            href="https://github.com/Lusis-Labs-xyz"
+            rel="noreferrer"
+            target="_blank"
+            >GitHub ↗</a
+          >
+        </nav>
+      </header>
+
+      <!-- hero -->
+      <section class="hero">
+        <span class="eyebrow">Lusis Labs · Mesh Intelligence</span>
+        <h1>
+          We illuminate the<br />
+          <span class="luminous">trust layer of computation.</span>
+        </h1>
+        <p class="lede">
+          <em>Mesh Intelligence</em> is our flagship: a
+          <em>policy-guided operator control plane</em> for
+          <em>bounded</em>, closed-loop remediation. Structured, steerable, and
+          auditable — with cryptographic proofs you can actually verify. No
+          hype. No "self-healing". Just a disciplined signal → decision →
+          evaluation → gate → execution → feedback loop.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="/?url=/docs/mesh-intelligence.md"
+            target="_top"
+          >
+            Read the Mesh spec
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 4l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="/?url=/docs/lusis-labs.md"
+            target="_top"
+          >
+            Lusis Labs portfolio
+          </a>
+        </div>
+        <div class="pillrow" role="list">
+          <span class="pill" role="listitem">Policy-guided</span>
+          <span class="pill" role="listitem">Bounded</span>
+          <span class="pill" role="listitem">Operator-steerable</span>
+          <span class="pill" role="listitem">Merkle-audited</span>
+          <span class="pill" role="listitem">Post-quantum ready</span>
+        </div>
+      </section>
+
+      <!-- mesh rubric -->
+      <section class="section" id="mesh">
+        <div class="section-head">
+          <p class="kicker">Mesh Intelligence · rubric</p>
+          <h2>The four dimensions we actually ship.</h2>
+          <p>
+            Publicly defensible — these are what the codebase supports, not
+            unverifiable launch claims.
+          </p>
+        </div>
+        <div class="rubric-grid">
+          <article class="rubric-card" data-accent="signal">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2M5 5l1.4 1.4m7.2 7.2L15 15M5 15l1.4-1.4m7.2-7.2L15 5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </div>
+            <h3>Execution safety</h3>
+            <p>
+              Operator approval gate by default. Live Kubernetes
+              execution stays off until allowlisted. Interruptible-auto is
+              explicit, never implicit.
+            </p>
+          </article>
+          <article class="rubric-card" data-accent="photon">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3 10h4l2-6 2 12 2-6h4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Policy / evaluation</h3>
+            <p>
+              Dedicated evaluation stage — native or Promptfoo. Every operator
+              override re-enters evaluation before execution. No bypass.
+            </p>
+          </article>
+          <article class="rubric-card" data-accent="aurora">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 10c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6M10 6v4l2 2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Operator control</h3>
+            <p>
+              Approve, cancel, override decision, override parameters, pause at
+              any stage, attach notes. Steering is bounded and auditable.
+            </p>
+          </article>
+          <article class="rubric-card" data-accent="mesh">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 2l7 4v4l-7 4-7-4V6l7-4z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 10l7 4 7-4M3 14l7 4 7-4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Auditability</h3>
+            <p>
+              Merkle roots and per-event proofs. Obsidian-compatible vault
+              mirror. Every canonical run event is a hashed leaf you can
+              reconstruct.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- run flow -->
+      <section class="section">
+        <div class="section-head">
+          <p class="kicker">How a Mesh run actually flows</p>
+          <h2>Signals in. Bounded actuation out. Evidence at every seam.</h2>
+        </div>
+        <div class="flow">
+          <div class="flow-stages">
+            <div class="stage">
+              <div class="num">01 · ingest</div>
+              <div class="name">Normalize signal</div>
+              <div class="hint">
+                Fixtures, custom JSON, or live Kubernetes harvest.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="num">02 · trigger</div>
+              <div class="name">Actionable?</div>
+              <div class="hint">
+                no_trigger ends the run early — as it should.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="num">03 · decision</div>
+              <div class="name">Bounded action</div>
+              <div class="hint">
+                reduce_rollout, disable_flag, escalate, no_action.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="num">04 · evaluation</div>
+              <div class="name">Policy + quality</div>
+              <div class="hint">Native or Promptfoo contract.</div>
+            </div>
+            <div class="stage" data-gate="true">
+              <div class="num">05 · gate</div>
+              <div class="name">Await operator</div>
+              <div class="hint">
+                Approve, cancel, override, pause, attach notes.
+              </div>
+            </div>
+            <div class="stage">
+              <div class="num">06 · execute</div>
+              <div class="name">Bounded actuator</div>
+              <div class="hint">Native, Goose, or Hermes review path.</div>
+            </div>
+            <div class="stage">
+              <div class="num">07 · feedback</div>
+              <div class="name">Record outcome</div>
+              <div class="hint">
+                10m/30m observations, guardrail recurrence.
+              </div>
+            </div>
+          </div>
+          <div class="flow-footer">
+            <span class="chip"
+              >persist <strong>typed events</strong></span
+            >
+            <span class="chip">stream <strong>SSE</strong></span>
+            <span class="chip">mirror to <strong>vault</strong></span>
+            <span class="chip">append <strong>Merkle leaf</strong></span>
+            <span class="chip"
+              >expose <strong>per-event proofs</strong></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- portfolio -->
+      <section class="section" id="products">
+        <div class="section-head">
+          <p class="kicker">The Lusis Labs stack</p>
+          <h2>One product. Eight repositories. Every layer verifiable.</h2>
+          <p>
+            Mesh Intelligence is the operator surface — but the whole stack is
+            purpose-built for light-level clarity: TEE-backed agents,
+            quantum-resistant rollups, universal authenticity, privacy-first
+            blockchain nodes.
+          </p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card" data-tag="flagship">
+            <span class="tag">Flagship · Mesh Intelligence</span>
+            <h3>mesh-intelligence</h3>
+            <p>
+              Local, policy-guided operator control plane for bounded
+              closed-loop remediation. Feature flags, incidents, Kubernetes
+              rollouts — all through one disciplined pipeline.
+            </p>
+            <div class="meta">
+              <span>Python</span>
+              <span>React / Vite</span>
+              <span>SSE</span>
+              <span>Merkle</span>
+            </div>
+          </article>
+
+          <article class="product-card" data-tag="privacy">
+            <span class="tag">Universal authenticity</span>
+            <h3>lusis-verus</h3>
+            <p>
+              TEE-backed verification layer for AI systems, energy
+              infrastructure, and blockchains. Cryptographic precision meets
+              model verification.
+            </p>
+            <div class="meta">
+              <span>Go</span>
+              <span>TypeScript</span>
+              <span>Solidity</span>
+              <span>TEE</span>
+            </div>
+          </article>
+
+          <article class="product-card" data-tag="quantum">
+            <span class="tag">Post-quantum</span>
+            <h3>qAegis</h3>
+            <p>
+              Production-grade Layer-2 rollup with quantum-ready resistance.
+              Built with post-quantum cryptography as the first assumption, not
+              a retrofit.
+            </p>
+            <div class="meta">
+              <span>Rust</span>
+              <span>Solidity</span>
+              <span>PQC</span>
+            </div>
+          </article>
+
+          <article class="product-card" data-tag="privacy">
+            <span class="tag">Privacy-first node</span>
+            <h3>lusis-client</h3>
+            <p>
+              CDK Erigon client tuned for privacy-first blockchain nodes. Custom
+              precompiles and TEE integrations bake trusted computation into the
+              node itself.
+            </p>
+            <div class="meta">
+              <span>Go</span>
+              <span>TEE</span>
+              <span>CDK Erigon</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="tag">Autonomous agents</span>
+            <h3>Enclagent</h3>
+            <p>
+              Secure framework for deploying trust-backed AI/machine agents.
+              Cryptographically sealed environments with deterministic
+              computation for high-assurance workflows.
+            </p>
+            <div class="meta">
+              <span>Rust</span>
+              <span>Agents</span>
+              <span>Enclaves</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="tag">DeFi · high throughput</span>
+            <h3>hyperClaw</h3>
+            <p>
+              Autonomous AI agents for decentralized perpetual markets on Monad
+              + Hyperliquid. Near-instant, high-throughput trading with bounded
+              risk envelopes.
+            </p>
+            <div class="meta">
+              <span>TypeScript</span>
+              <span>Solidity</span>
+              <span>Monad</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- principles -->
+      <section class="section" id="principles">
+        <div class="section-head">
+          <p class="kicker">Our standing commitments</p>
+          <h2>Principles we don't bend.</h2>
+          <p>
+            These are design constraints, not aspirations. If something violates
+            these, it doesn't ship.
+          </p>
+        </div>
+        <div class="principles-grid">
+          <div class="principle">
+            <div class="index">01</div>
+            <h4>Holism over model isolation</h4>
+            <p>Intelligence is a governed process, not a checkpoint.</p>
+          </div>
+          <div class="principle">
+            <div class="index">02</div>
+            <h4>Routing over static allocation</h4>
+            <p>
+              Compute value comes from decisions under live constraints, not
+              fixed pipelines.
+            </p>
+          </div>
+          <div class="principle">
+            <div class="index">03</div>
+            <h4>Privacy by architecture</h4>
+            <p>
+              Bind public commitments to private execution — never force raw
+              disclosure.
+            </p>
+          </div>
+          <div class="principle">
+            <div class="index">04</div>
+            <h4>Auditable boundaries</h4>
+            <p>
+              Every trust boundary, reveal rule, and reward decision is
+              explicit and typed.
+            </p>
+          </div>
+          <div class="principle">
+            <div class="index">05</div>
+            <h4>Typed state, not opaque blobs</h4>
+            <p>
+              Prompts, traces, KPIs, and preferences preserve structure and
+              lineage.
+            </p>
+          </div>
+          <div class="principle">
+            <div class="index">06</div>
+            <h4>Phase realism</h4>
+            <p>
+              Software-trusted first. Hardware-attested next. zk-verified last —
+              in that order.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- holistic -->
+      <section class="holistic" id="holistic">
+        <div class="holistic-grid">
+          <div>
+            <p class="kicker">The wider program</p>
+            <h2>Holistic AI + MEC.</h2>
+            <p>
+              Mesh is the operator control plane. The broader program — a
+              decentralized AI control plane that routes workloads across
+              heterogeneous compute supply — is where Mesh ultimately lives.
+            </p>
+            <ul>
+              <li>
+                <strong>MEC surplus</strong> — reward − cost − validation −
+                failure overhead, adjusted for reliability and privacy.
+              </li>
+              <li>
+                <strong>Ghost state</strong> — public commitments bound to
+                private execution with typed lineage and reveal policy.
+              </li>
+              <li>
+                <strong>Hyperimpact</strong> — market-derived intelligence as
+                advisory, never as the scheduler itself.
+              </li>
+              <li>
+                <strong>Evaluator + memory loops</strong> — local competence
+                becomes global reliability across runs.
+              </li>
+            </ul>
+            <a
+              class="btn btn-ghost"
+              href="/?url=/docs/holistic-ai.md"
+              target="_top"
+              >Read the PRD</a
+            >
+          </div>
+          <div>
+            <svg
+              viewBox="0 0 320 280"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              style="max-width: 100%; height: auto"
+            >
+              <defs>
+                <radialGradient id="hc" cx="50%" cy="50%" r="50%">
+                  <stop
+                    offset="0%"
+                    stop-color="#a78bfa"
+                    stop-opacity="0.3"
+                  />
+                  <stop
+                    offset="100%"
+                    stop-color="#a78bfa"
+                    stop-opacity="0"
+                  />
+                </radialGradient>
+                <linearGradient id="hl" x1="0%" x2="100%">
+                  <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+              <circle cx="160" cy="140" r="120" fill="url(#hc)" />
+              <!-- concentric rings = layers -->
+              <circle
+                cx="160"
+                cy="140"
+                r="100"
+                fill="none"
+                stroke="url(#hl)"
+                stroke-dasharray="2 4"
+              />
+              <circle
+                cx="160"
+                cy="140"
+                r="70"
+                fill="none"
+                stroke="url(#hl)"
+                stroke-dasharray="2 4"
+              />
+              <circle
+                cx="160"
+                cy="140"
+                r="40"
+                fill="none"
+                stroke="url(#hl)"
+                stroke-dasharray="2 4"
+              />
+              <!-- nodes on rings -->
+              <g fill="#38e4ff">
+                <circle cx="160" cy="40" r="4" />
+                <circle cx="260" cy="140" r="4" />
+                <circle cx="160" cy="240" r="4" />
+                <circle cx="60" cy="140" r="4" />
+              </g>
+              <g fill="#a78bfa">
+                <circle cx="230" cy="70" r="3" />
+                <circle cx="230" cy="210" r="3" />
+                <circle cx="90" cy="210" r="3" />
+                <circle cx="90" cy="70" r="3" />
+              </g>
+              <g fill="#5eead4">
+                <circle cx="200" cy="140" r="2.5" />
+                <circle cx="120" cy="140" r="2.5" />
+                <circle cx="160" cy="100" r="2.5" />
+                <circle cx="160" cy="180" r="2.5" />
+              </g>
+              <circle cx="160" cy="140" r="5" fill="#fde68a" />
+              <!-- labels -->
+              <g
+                font-family="Plus Jakarta Sans, sans-serif"
+                font-size="10"
+                fill="#93a5c4"
+                letter-spacing="2"
+                text-anchor="middle"
+              >
+                <text x="160" y="28">DEVICE</text>
+                <text x="284" y="143">MEC HUB</text>
+                <text x="160" y="262">ORACLE</text>
+                <text x="36" y="143">SIDECAR</text>
+              </g>
+              <g
+                font-family="Plus Jakarta Sans, sans-serif"
+                font-size="8"
+                fill="#5e6f90"
+                letter-spacing="1"
+                text-anchor="middle"
+              >
+                <text x="160" y="120">ghost</text>
+                <text x="160" y="160">state</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- footer -->
+      <footer class="footer">
+        <div class="mark-row">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 32 32"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="fm" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#38e4ff" />
+                <stop offset="100%" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <path
+              stroke="url(#fm)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.4"
+              fill="none"
+              d="M10 7v18h13"
+            />
+            <circle cx="10" cy="7" r="1.8" fill="#38e4ff" />
+            <circle cx="10" cy="25" r="1.8" fill="#a78bfa" />
+            <circle cx="23" cy="25" r="1.8" fill="#7dd3fc" />
+          </svg>
+          <span><strong>Lusis Labs</strong> · Mesh Intelligence · Holistic AI</span>
+        </div>
+        <div>
+          <a
+            href="https://github.com/Lusis-Labs-xyz"
+            rel="noreferrer"
+            target="_blank"
+            >github.com/Lusis-Labs-xyz</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Lightweight constellation-mesh: nodes drift + connect when close.
+      // All vanilla — no external deps. Respects prefers-reduced-motion.
+      (function () {
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        const svg = document.querySelector(".mesh-bg");
+        const linesG = document.getElementById("mesh-lines");
+        const nodesG = document.getElementById("mesh-nodes");
+        if (!svg || !linesG || !nodesG) return;
+
+        const nodes = [];
+        const NODE_COUNT = reduce ? 16 : 34;
+        const LINK_DIST = 220;
+
+        function resize() {
+          svg.setAttribute("width", window.innerWidth);
+          svg.setAttribute("height", window.innerHeight);
+        }
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const isAurora = Math.random() < 0.3;
+          const n = {
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: (Math.random() - 0.5) * 0.18,
+            r: 1.5 + Math.random() * 2.2,
+            aurora: isAurora,
+          };
+          const dot = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          dot.setAttribute("r", 2 + Math.random() * 3);
+          dot.setAttribute(
+            "fill",
+            isAurora ? "url(#node-glow-aurora)" : "url(#node-glow)"
+          );
+          nodesG.appendChild(dot);
+          n.el = dot;
+          nodes.push(n);
+        }
+
+        const lineEls = [];
+        for (let i = 0; i < NODE_COUNT * 3; i++) {
+          const ln = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+          );
+          ln.setAttribute("stroke", "url(#line-grad)");
+          ln.setAttribute("stroke-width", "0.6");
+          linesG.appendChild(ln);
+          lineEls.push(ln);
+        }
+
+        let mouseX = -1000;
+        let mouseY = -1000;
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+          },
+          { passive: true }
+        );
+
+        function step() {
+          nodes.forEach((n) => {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > window.innerWidth) n.vx *= -1;
+            if (n.y < 0 || n.y > window.innerHeight) n.vy *= -1;
+
+            // soft mouse attraction
+            const dx = mouseX - n.x;
+            const dy = mouseY - n.y;
+            const md = Math.hypot(dx, dy);
+            if (md < 180) {
+              n.vx += (dx / md) * 0.006;
+              n.vy += (dy / md) * 0.006;
+            }
+            // clamp velocity
+            const sp = Math.hypot(n.vx, n.vy);
+            if (sp > 0.45) {
+              n.vx = (n.vx / sp) * 0.45;
+              n.vy = (n.vy / sp) * 0.45;
+            }
+            n.el.setAttribute("cx", n.x.toFixed(1));
+            n.el.setAttribute("cy", n.y.toFixed(1));
+          });
+
+          let li = 0;
+          for (let i = 0; i < nodes.length && li < lineEls.length; i++) {
+            for (
+              let j = i + 1;
+              j < nodes.length && li < lineEls.length;
+              j++
+            ) {
+              const a = nodes[i];
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < LINK_DIST) {
+                const ln = lineEls[li++];
+                ln.setAttribute("x1", a.x.toFixed(1));
+                ln.setAttribute("y1", a.y.toFixed(1));
+                ln.setAttribute("x2", b.x.toFixed(1));
+                ln.setAttribute("y2", b.y.toFixed(1));
+                ln.setAttribute(
+                  "opacity",
+                  (1 - d / LINK_DIST) * 0.55
+                );
+                ln.setAttribute("visibility", "visible");
+              }
+            }
+          }
+          for (; li < lineEls.length; li++) {
+            lineEls[li].setAttribute("visibility", "hidden");
+          }
+
+          if (!reduce) requestAnimationFrame(step);
+        }
+        step();
+      })();
+    </script>
+  </body>
+</html>
